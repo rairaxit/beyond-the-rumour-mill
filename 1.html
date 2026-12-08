@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond the Rumour Mill – Placement prep you can trust</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="1.css">
+</head>
+<body>
+
+<div class="notice" role="note">
+  <strong>Prototype for INT335 testing.</strong> All experiences and mentors below are <em>sample content</em>. Replace them with real, consented data from your interviews before you test.
+</div>
+
+<header class="top">
+  <a class="brand" href="#top">Beyond the Rumour Mill</a>
+  <nav aria-label="Main">
+    <a href="#check">Rumour check</a>
+    <a href="#board">Drive board</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#mentor">Find a mentor</a>
+    <a href="#feedback">Give feedback</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="hero-copy">
+    <h1>Your placement prep shouldn't depend on who you know.</h1>
+    <p class="lead">Experience-based guidance from seniors who have been through the drives, open to every placement-bound student, whatever their network.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#board">Browse drive experiences</a>
+      <a class="btn" href="#mentor">Match with a senior</a>
+    </div>
+  </div>
+
+  <div class="hero-card" id="check" aria-labelledby="check-h">
+    <h2 id="check-h">Rumour check</h2>
+    <p class="small">Tap a rumour to see what experience reports say.</p>
+    <ul id="rumourList" class="rumours"></ul>
+  </div>
+</section>
+
+<section id="board" class="block">
+  <div class="block-head">
+    <h2>Drive experience board</h2>
+    <p>Real rounds, real timelines, written by students who sat the drive.</p>
+  </div>
+
+  <div class="filters" role="group" aria-label="Filter experiences">
+    <label>Drive type
+      <select id="fType"><option value="">All</option></select>
+    </label>
+    <label>Branch
+      <select id="fBranch"><option value="">All</option></select>
+    </label>
+    <label>Outcome
+      <select id="fOutcome">
+        <option value="">All</option><option>Selected</option><option>Not selected</option>
+      </select>
+    </label>
+    <label class="grow">Search
+      <input id="fSearch" type="search" placeholder="e.g. aptitude, DSA, HR">
+    </label>
+  </div>
+
+  <p id="boardCount" class="small" aria-live="polite"></p>
+  <div id="cards" class="cards"></div>
+
+  <details class="submit" id="submitBox">
+    <summary>Share your own drive experience</summary>
+    <form id="expForm" novalidate>
+      <p class="small">Don't include your name, ID number, phone or any personal detail. You will appear as an anonymous alias.</p>
+      <div class="grid2">
+        <label>Drive type
+          <select name="type" required>
+            <option value="">Choose</option><option>Product company</option><option>Service company</option><option>Startup</option><option>Core / other</option>
+          </select>
+        </label>
+        <label>Your branch
+          <select name="branch" required>
+            <option value="">Choose</option><option>CSE</option><option>ECE</option><option>Mechanical</option><option>Other</option>
+          </select>
+        </label>
+        <label>Outcome
+          <select name="outcome" required>
+            <option value="">Choose</option><option>Selected</option><option>Not selected</option>
+          </select>
+        </label>
+        <label>Weeks you prepared
+          <input name="weeks" type="number" min="0" max="104" required>
+        </label>
+      </div>
+      <label>Rounds, in order (one per line)
+        <textarea name="rounds" rows="3" placeholder="Online aptitude, 60 min&#10;Technical interview, 40 min" required></textarea>
+      </label>
+      <label>What you wish you had known
+        <textarea name="tip" rows="3" required></textarea>
+      </label>
+      <button class="btn primary" type="submit">Post experience</button>
+      <p id="formMsg" class="small" role="status"></p>
+    </form>
+  </details>
+</section>
+
+<section id="roadmap" class="block alt">
+  <div class="block-head">
+    <h2>Preparation roadmap</h2>
+    <p>Pick how much time you have. Your ticks stay on this device.</p>
+  </div>
+  <div class="road-controls">
+    <label>Time left before drives start
+      <select id="roadSelect">
+        <option value="12">12+ weeks</option>
+        <option value="6">About 6 weeks</option>
+        <option value="2">2 weeks or less</option>
+      </select>
+    </label>
+    <div class="progress" aria-live="polite">
+      <div class="bar"><span id="barFill"></span></div>
+      <span id="barText" class="small"></span>
+    </div>
+  </div>
+  <div id="roadList" class="road"></div>
+</section>
+
+<section id="mentor" class="block">
+  <div class="block-head">
+    <h2>Find a senior to ask</h2>
+    <p>Tell us what you need. We show recently placed seniors who can help with it.</p>
+  </div>
+  <form id="mentorForm" class="mentor-form">
+    <label>Where do you need help most?
+      <select id="mNeed">
+        <option value="aptitude">Aptitude and online tests</option>
+        <option value="dsa">Coding and DSA rounds</option>
+        <option value="interview">Technical interviews</option>
+        <option value="hr">HR round and communication</option>
+        <option value="resume">Resume and projects</option>
+      </select>
+    </label>
+    <label>When are you free?
+      <select id="mTime">
+        <option value="weekday">Weekday evenings</option>
+        <option value="weekend">Weekends</option>
+      </select>
+    </label>
+    <button class="btn primary" type="submit">Show matches</button>
+  </form>
+  <div id="mentorOut" class="mentors" aria-live="polite"></div>
+</section>
+
+<section id="feedback" class="block alt">
+  <div class="block-head">
+    <h2>Tell us what you think</h2>
+    <p>This site is a prototype. Your reactions decide what changes next.</p>
+  </div>
+  <form id="fbForm" class="fb">
+    <label>What worked for you?<textarea name="liked" rows="2"></textarea></label>
+    <label>What confused or annoyed you?<textarea name="criticised" rows="2"></textarea></label>
+    <label>What did you look for but not find?<textarea name="asked" rows="2"></textarea></label>
+    <label>Any idea to make it better?<textarea name="ideas" rows="2"></textarea></label>
+    <div class="cta-row">
+      <button class="btn primary" type="submit">Save feedback</button>
+      <button class="btn" type="button" id="fbExport">Download all feedback (.json)</button>
+    </div>
+    <p id="fbMsg" class="small" role="status"></p>
+  </form>
+</section>
+
+<section class="block mvp">
+  <h2>What this prototype is testing</h2>
+  <p>The risky assumption: <strong>students will trust and use peer-written drive experiences more than group-chat rumours</strong>, and will act on them while preparing. Everything on this page serves that question. Edit this paragraph to match your own POV statement and MVP page.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>INT335 Design Thinking · Project P08 · Lovely Professional University · Session 2026–27</p>
+</footer>
+
+<script src="1.js"></script>
+</body>
+</html>
